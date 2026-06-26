@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plural Craft</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="words.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="sky" aria-hidden="true">
+    <div class="cloud cloud-one"></div>
+    <div class="cloud cloud-two"></div>
+    <div class="cloud cloud-three"></div>
+  </div>
+
+  <main id="app" class="app-shell">
+    <header class="hero">
+      <div class="badge">Block Builder Grammar Arena</div>
+      <h1>Plural Craft</h1>
+      <p>Mine singular nouns. Craft their plurals. Score as many points as you can in 90 seconds.</p>
+    </header>
+
+    <section id="screen-start" class="screen active" aria-labelledby="start-title">
+      <div class="panel start-panel">
+        <h2 id="start-title">Enter the Overworld</h2>
+        <p class="muted">Type your name, then craft plurals before the timer runs out. Your results stay on this device.</p>
+        <label for="player-name" class="label">Player name</label>
+        <input id="player-name" class="text-input" type="text" maxlength="24" placeholder="e.g. Alex" autocomplete="off" />
+        <button id="start-btn" class="btn primary">Start 90-second challenge</button>
+      </div>
+      <aside class="panel rules-panel">
+        <h3>How scoring works</h3>
+        <ul>
+          <li>Correct plural: <strong>10 points</strong></li>
+          <li>Streak bonus: <strong>+3 points</strong> for each extra answer in a streak</li>
+          <li>Maximum streak bonus: <strong>+30 points</strong></li>
+          <li>Wrong answer resets the streak, but the game continues</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section id="screen-game" class="screen" aria-labelledby="game-title">
+      <h2 id="game-title" class="visually-hidden">Plural Craft game</h2>
+
+      <div class="hud">
+        <div class="hud-card timer-card">
+          <span class="hud-label">Time</span>
+          <strong id="time-left">90</strong>
+        </div>
+        <div class="hud-card">
+          <span class="hud-label">Score</span>
+          <strong id="score">0</strong>
+        </div>
+        <div class="hud-card">
+          <span class="hud-label">Streak</span>
+          <strong id="streak">0</strong>
+        </div>
+        <div class="hud-card">
+          <span class="hud-label">Correct</span>
+          <strong id="correct-count">0</strong>
+        </div>
+      </div>
+
+      <div class="xp-track" aria-label="Streak meter">
+        <div id="xp-fill" class="xp-fill"></div>
+      </div>
+
+      <article class="panel question-panel">
+        <div class="question-meta">
+          <span id="category-chip" class="chip">Plural rule</span>
+          <span id="question-number" class="question-number">Question 1</span>
+        </div>
+
+        <p class="prompt-label">Singular word</p>
+        <div id="singular-word" class="singular-word">block</div>
+
+        <form id="answer-form" class="answer-form" autocomplete="off">
+          <label for="answer-input" class="label">Type the plural</label>
+          <div class="answer-row">
+            <input id="answer-input" class="text-input" type="text" placeholder="Type plural here..." autocorrect="off" spellcheck="false" />
+            <button id="submit-btn" class="btn primary" type="submit">Craft</button>
+          </div>
+        </form>
+
+        <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+        <p id="rule-note" class="rule-note"></p>
+      </article>
+    </section>
+
+    <section id="screen-results" class="screen" aria-labelledby="results-title">
+      <div class="panel results-panel">
+        <h2 id="results-title">Challenge complete</h2>
+        <div class="final-score" id="final-score">0</div>
+        <p class="muted" id="final-summary">You crafted 0 plurals.</p>
+        <div class="stat-grid">
+          <div><span>Correct</span><strong id="result-correct">0</strong></div>
+          <div><span>Answered</span><strong id="result-answered">0</strong></div>
+          <div><span>Best streak</span><strong id="result-streak">0</strong></div>
+        </div>
+        <div class="button-row">
+          <button id="play-again-btn" class="btn primary">Play again</button>
+          <button id="show-scores-btn" class="btn secondary">High scores</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-scores" class="screen" aria-labelledby="scores-title">
+      <div class="panel scores-panel">
+        <div class="scores-header">
+          <div>
+            <h2 id="scores-title">Crafting Records</h2>
+            <p class="muted">Saved only on this device and browser.</p>
+          </div>
+          <button id="clear-scores-btn" class="btn danger">Clear</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Score</th>
+                <th>Correct</th>
+                <th>Streak</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody id="scores-body"></tbody>
+          </table>
+        </div>
+        <div class="button-row">
+          <button id="scores-play-btn" class="btn primary">New game</button>
+          <button id="scores-back-btn" class="btn secondary">Back</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
